@@ -1,0 +1,1709 @@
+{
+  "components": {
+    "schemas": {
+      "ConditionAll": {
+        "additionalProperties": false,
+        "properties": {
+          "conditions": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "all": "#/components/schemas/ConditionAll",
+                  "always": "#/components/schemas/ConditionAlways",
+                  "any": "#/components/schemas/ConditionAny",
+                  "field_equals": "#/components/schemas/ConditionFieldEquals",
+                  "field_in": "#/components/schemas/ConditionFieldIn",
+                  "not": "#/components/schemas/ConditionNot"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ConditionAlways"
+                },
+                {
+                  "$ref": "#/components/schemas/ConditionFieldEquals"
+                },
+                {
+                  "$ref": "#/components/schemas/ConditionFieldIn"
+                },
+                {
+                  "$ref": "#/components/schemas/ConditionAll"
+                },
+                {
+                  "$ref": "#/components/schemas/ConditionAny"
+                },
+                {
+                  "$ref": "#/components/schemas/ConditionNot"
+                }
+              ]
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Conditions",
+            "type": "array"
+          },
+          "kind": {
+            "const": "all",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "conditions"
+        ],
+        "title": "ConditionAll",
+        "type": "object"
+      },
+      "ConditionAlways": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "always",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "title": "ConditionAlways",
+        "type": "object"
+      },
+      "ConditionAny": {
+        "additionalProperties": false,
+        "properties": {
+          "conditions": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "all": "#/components/schemas/ConditionAll",
+                  "always": "#/components/schemas/ConditionAlways",
+                  "any": "#/components/schemas/ConditionAny",
+                  "field_equals": "#/components/schemas/ConditionFieldEquals",
+                  "field_in": "#/components/schemas/ConditionFieldIn",
+                  "not": "#/components/schemas/ConditionNot"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ConditionAlways"
+                },
+                {
+                  "$ref": "#/components/schemas/ConditionFieldEquals"
+                },
+                {
+                  "$ref": "#/components/schemas/ConditionFieldIn"
+                },
+                {
+                  "$ref": "#/components/schemas/ConditionAll"
+                },
+                {
+                  "$ref": "#/components/schemas/ConditionAny"
+                },
+                {
+                  "$ref": "#/components/schemas/ConditionNot"
+                }
+              ]
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Conditions",
+            "type": "array"
+          },
+          "kind": {
+            "const": "any",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "conditions"
+        ],
+        "title": "ConditionAny",
+        "type": "object"
+      },
+      "ConditionFieldEquals": {
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Field",
+            "type": "string"
+          },
+          "kind": {
+            "const": "field_equals",
+            "title": "Kind",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "kind",
+          "field",
+          "value"
+        ],
+        "title": "ConditionFieldEquals",
+        "type": "object"
+      },
+      "ConditionFieldIn": {
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Field",
+            "type": "string"
+          },
+          "kind": {
+            "const": "field_in",
+            "title": "Kind",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "field",
+          "values"
+        ],
+        "title": "ConditionFieldIn",
+        "type": "object"
+      },
+      "ConditionNot": {
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "discriminator": {
+              "mapping": {
+                "all": "#/components/schemas/ConditionAll",
+                "always": "#/components/schemas/ConditionAlways",
+                "any": "#/components/schemas/ConditionAny",
+                "field_equals": "#/components/schemas/ConditionFieldEquals",
+                "field_in": "#/components/schemas/ConditionFieldIn",
+                "not": "#/components/schemas/ConditionNot"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ConditionAlways"
+              },
+              {
+                "$ref": "#/components/schemas/ConditionFieldEquals"
+              },
+              {
+                "$ref": "#/components/schemas/ConditionFieldIn"
+              },
+              {
+                "$ref": "#/components/schemas/ConditionAll"
+              },
+              {
+                "$ref": "#/components/schemas/ConditionAny"
+              },
+              {
+                "$ref": "#/components/schemas/ConditionNot"
+              }
+            ],
+            "title": "Condition"
+          },
+          "kind": {
+            "const": "not",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "condition"
+        ],
+        "title": "ConditionNot",
+        "type": "object"
+      },
+      "DueRuleAbsolute": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "type": {
+            "const": "absolute",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "at"
+        ],
+        "title": "DueRuleAbsolute",
+        "type": "object"
+      },
+      "DueRuleAfterStep": {
+        "additionalProperties": false,
+        "properties": {
+          "offset_minutes": {
+            "maximum": 525600.0,
+            "minimum": 0.0,
+            "title": "Offset Minutes",
+            "type": "integer"
+          },
+          "step_id": {
+            "format": "uuid",
+            "title": "Step Id",
+            "type": "string"
+          },
+          "type": {
+            "const": "after_step",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "step_id",
+          "offset_minutes"
+        ],
+        "title": "DueRuleAfterStep",
+        "type": "object"
+      },
+      "DueRuleRelative": {
+        "additionalProperties": false,
+        "properties": {
+          "offset_minutes": {
+            "maximum": 525600.0,
+            "minimum": 0.0,
+            "title": "Offset Minutes",
+            "type": "integer"
+          },
+          "type": {
+            "const": "relative",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "offset_minutes"
+        ],
+        "title": "DueRuleRelative",
+        "type": "object"
+      },
+      "ReorderRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "step_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Step Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "step_ids"
+        ],
+        "title": "ReorderRequest",
+        "type": "object"
+      },
+      "StepIn": {
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "discriminator": {
+              "mapping": {
+                "all": "#/components/schemas/ConditionAll",
+                "always": "#/components/schemas/ConditionAlways",
+                "any": "#/components/schemas/ConditionAny",
+                "field_equals": "#/components/schemas/ConditionFieldEquals",
+                "field_in": "#/components/schemas/ConditionFieldIn",
+                "not": "#/components/schemas/ConditionNot"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ConditionAlways"
+              },
+              {
+                "$ref": "#/components/schemas/ConditionFieldEquals"
+              },
+              {
+                "$ref": "#/components/schemas/ConditionFieldIn"
+              },
+              {
+                "$ref": "#/components/schemas/ConditionAll"
+              },
+              {
+                "$ref": "#/components/schemas/ConditionAny"
+              },
+              {
+                "$ref": "#/components/schemas/ConditionNot"
+              }
+            ],
+            "title": "Condition"
+          },
+          "depends_on": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "title": "Depends On",
+            "type": "array"
+          },
+          "due_rule": {
+            "discriminator": {
+              "mapping": {
+                "absolute": "#/components/schemas/DueRuleAbsolute",
+                "after_step": "#/components/schemas/DueRuleAfterStep",
+                "relative": "#/components/schemas/DueRuleRelative"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DueRuleRelative"
+              },
+              {
+                "$ref": "#/components/schemas/DueRuleAbsolute"
+              },
+              {
+                "$ref": "#/components/schemas/DueRuleAfterStep"
+              }
+            ],
+            "title": "Due Rule"
+          },
+          "exec_role": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Exec Role",
+            "type": "string"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "is_required": {
+            "default": true,
+            "title": "Is Required",
+            "type": "boolean"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "exec_role",
+          "due_rule"
+        ],
+        "title": "StepIn",
+        "type": "object"
+      },
+      "StepOut": {
+        "properties": {
+          "condition": {
+            "additionalProperties": true,
+            "title": "Condition",
+            "type": "object"
+          },
+          "depends_on": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Depends On",
+            "type": "array"
+          },
+          "due_rule": {
+            "additionalProperties": true,
+            "title": "Due Rule",
+            "type": "object"
+          },
+          "exec_role": {
+            "title": "Exec Role",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_required": {
+            "title": "Is Required",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "seq": {
+            "title": "Seq",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "seq",
+          "name",
+          "exec_role",
+          "due_rule",
+          "condition",
+          "depends_on",
+          "is_required"
+        ],
+        "title": "StepOut",
+        "type": "object"
+      },
+      "StepPatch": {
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "all": "#/components/schemas/ConditionAll",
+                    "always": "#/components/schemas/ConditionAlways",
+                    "any": "#/components/schemas/ConditionAny",
+                    "field_equals": "#/components/schemas/ConditionFieldEquals",
+                    "field_in": "#/components/schemas/ConditionFieldIn",
+                    "not": "#/components/schemas/ConditionNot"
+                  },
+                  "propertyName": "kind"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/ConditionAlways"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ConditionFieldEquals"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ConditionFieldIn"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ConditionAll"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ConditionAny"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ConditionNot"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condition"
+          },
+          "depends_on": {
+            "anyOf": [
+              {
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Depends On"
+          },
+          "due_rule": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "absolute": "#/components/schemas/DueRuleAbsolute",
+                    "after_step": "#/components/schemas/DueRuleAfterStep",
+                    "relative": "#/components/schemas/DueRuleRelative"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/DueRuleRelative"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DueRuleAbsolute"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DueRuleAfterStep"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Rule"
+          },
+          "exec_role": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exec Role"
+          },
+          "is_required": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Required"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "title": "StepPatch",
+        "type": "object"
+      },
+      "TemplateCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "owner_role": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Owner Role",
+            "type": "string"
+          },
+          "site_id": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Site Id"
+          },
+          "stage": {
+            "maxLength": 120,
+            "title": "Stage",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/StepIn"
+            },
+            "maxItems": 200,
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "stage",
+          "owner_role"
+        ],
+        "title": "TemplateCreate",
+        "type": "object"
+      },
+      "TemplateDetail": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "org_id": {
+            "title": "Org Id",
+            "type": "string"
+          },
+          "owner_role": {
+            "title": "Owner Role",
+            "type": "string"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "site_id": {
+            "title": "Site Id",
+            "type": "string"
+          },
+          "source_template_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Template Id"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/StepOut"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "org_id",
+          "site_id",
+          "name",
+          "stage",
+          "status",
+          "owner_role",
+          "version",
+          "description",
+          "source_template_id",
+          "published_at",
+          "created_at",
+          "updated_at",
+          "steps"
+        ],
+        "title": "TemplateDetail",
+        "type": "object"
+      },
+      "TemplateOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "org_id": {
+            "title": "Org Id",
+            "type": "string"
+          },
+          "owner_role": {
+            "title": "Owner Role",
+            "type": "string"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "site_id": {
+            "title": "Site Id",
+            "type": "string"
+          },
+          "source_template_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Template Id"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "org_id",
+          "site_id",
+          "name",
+          "stage",
+          "status",
+          "owner_role",
+          "version",
+          "description",
+          "source_template_id",
+          "published_at",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "TemplateOut",
+        "type": "object"
+      },
+      "TemplatePage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_size": {
+            "title": "Page Size",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "TemplatePage",
+        "type": "object"
+      },
+      "TemplatePatch": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "owner_role": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner Role"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/StepIn"
+                },
+                "maxItems": 200,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
+          }
+        },
+        "title": "TemplatePatch",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "SOP template drafts and step editing for the member-space platform. Draft-only mutation, role gate, depends_on cycle detection and seq resequencing.",
+    "title": "Member Space Platform · SOP Template Draft API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/sop/templates": {
+      "get": {
+        "operationId": "list_templates_api_sop_templates_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "draft",
+                    "published",
+                    "archived"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "site_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Site Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "exec_role",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Exec Role"
+            }
+          },
+          {
+            "in": "query",
+            "name": "owner_role",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Owner Role"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "title": "Page",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Page Size",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplatePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "missing or unknown identity"
+          },
+          "403": {
+            "description": "role not allowed to edit this draft"
+          },
+          "404": {
+            "description": "template not found in caller scope"
+          },
+          "409": {
+            "description": "template is not a draft"
+          },
+          "422": {
+            "description": "payload or template state failed validation"
+          }
+        },
+        "summary": "List SOP templates filtered by status, site and responsible position",
+        "tags": [
+          "sop-templates"
+        ]
+      },
+      "post": {
+        "operationId": "create_template_api_sop_templates_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "missing or unknown identity"
+          },
+          "403": {
+            "description": "role not allowed to edit this draft"
+          },
+          "404": {
+            "description": "template not found in caller scope"
+          },
+          "409": {
+            "description": "template is not a draft"
+          },
+          "422": {
+            "description": "payload or template state failed validation"
+          }
+        },
+        "summary": "Create a SOP template draft",
+        "tags": [
+          "sop-templates"
+        ]
+      }
+    },
+    "/api/sop/templates/{template_id}": {
+      "delete": {
+        "operationId": "delete_template_api_sop_templates__template_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "template_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Template Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "missing or unknown identity"
+          },
+          "403": {
+            "description": "role not allowed to edit this draft"
+          },
+          "404": {
+            "description": "template not found in caller scope"
+          },
+          "409": {
+            "description": "template is not a draft"
+          },
+          "422": {
+            "description": "payload or template state failed validation"
+          }
+        },
+        "summary": "Soft delete a draft template",
+        "tags": [
+          "sop-templates"
+        ]
+      },
+      "get": {
+        "operationId": "get_template_api_sop_templates__template_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "template_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Template Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "missing or unknown identity"
+          },
+          "403": {
+            "description": "role not allowed to edit this draft"
+          },
+          "404": {
+            "description": "template not found in caller scope"
+          },
+          "409": {
+            "description": "template is not a draft"
+          },
+          "422": {
+            "description": "payload or template state failed validation"
+          }
+        },
+        "summary": "Read one template with its steps ordered by seq",
+        "tags": [
+          "sop-templates"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_template_api_sop_templates__template_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "template_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Template Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplatePatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "missing or unknown identity"
+          },
+          "403": {
+            "description": "role not allowed to edit this draft"
+          },
+          "404": {
+            "description": "template not found in caller scope"
+          },
+          "409": {
+            "description": "template is not a draft"
+          },
+          "422": {
+            "description": "payload or template state failed validation"
+          }
+        },
+        "summary": "Update a draft template (published versions answer 409)",
+        "tags": [
+          "sop-templates"
+        ]
+      }
+    },
+    "/api/sop/templates/{template_id}/draft": {
+      "post": {
+        "operationId": "create_draft_api_sop_templates__template_id__draft_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "template_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Template Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "missing or unknown identity"
+          },
+          "403": {
+            "description": "role not allowed to edit this draft"
+          },
+          "404": {
+            "description": "template not found in caller scope"
+          },
+          "409": {
+            "description": "template is not a draft"
+          },
+          "422": {
+            "description": "payload or template state failed validation"
+          }
+        },
+        "summary": "Fork a published version into a new draft",
+        "tags": [
+          "sop-templates"
+        ]
+      }
+    },
+    "/api/sop/templates/{template_id}/steps": {
+      "post": {
+        "operationId": "append_step_api_sop_templates__template_id__steps_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "template_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Template Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StepIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "missing or unknown identity"
+          },
+          "403": {
+            "description": "role not allowed to edit this draft"
+          },
+          "404": {
+            "description": "template not found in caller scope"
+          },
+          "409": {
+            "description": "template is not a draft"
+          },
+          "422": {
+            "description": "payload or template state failed validation"
+          }
+        },
+        "summary": "Append a step to a draft template",
+        "tags": [
+          "sop-templates"
+        ]
+      }
+    },
+    "/api/sop/templates/{template_id}/steps/order": {
+      "put": {
+        "operationId": "reorder_steps_api_sop_templates__template_id__steps_order_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "template_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Template Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReorderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "missing or unknown identity"
+          },
+          "403": {
+            "description": "role not allowed to edit this draft"
+          },
+          "404": {
+            "description": "template not found in caller scope"
+          },
+          "409": {
+            "description": "template is not a draft"
+          },
+          "422": {
+            "description": "payload or template state failed validation"
+          }
+        },
+        "summary": "Reorder steps and resequence them 1..N",
+        "tags": [
+          "sop-templates"
+        ]
+      }
+    },
+    "/api/sop/templates/{template_id}/steps/{seq}": {
+      "delete": {
+        "operationId": "delete_step_api_sop_templates__template_id__steps__seq__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "template_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Template Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "seq",
+            "required": true,
+            "schema": {
+              "title": "Seq",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "missing or unknown identity"
+          },
+          "403": {
+            "description": "role not allowed to edit this draft"
+          },
+          "404": {
+            "description": "template not found in caller scope"
+          },
+          "409": {
+            "description": "template is not a draft"
+          },
+          "422": {
+            "description": "payload or template state failed validation"
+          }
+        },
+        "summary": "Delete one step and resequence the remaining steps",
+        "tags": [
+          "sop-templates"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_step_api_sop_templates__template_id__steps__seq__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "template_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Template Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "seq",
+            "required": true,
+            "schema": {
+              "title": "Seq",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StepPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "missing or unknown identity"
+          },
+          "403": {
+            "description": "role not allowed to edit this draft"
+          },
+          "404": {
+            "description": "template not found in caller scope"
+          },
+          "409": {
+            "description": "template is not a draft"
+          },
+          "422": {
+            "description": "payload or template state failed validation"
+          }
+        },
+        "summary": "Update one step of a draft template",
+        "tags": [
+          "sop-templates"
+        ]
+      },
+      "post": {
+        "operationId": "insert_step_api_sop_templates__template_id__steps__seq__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "template_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Template Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "seq",
+            "required": true,
+            "schema": {
+              "title": "Seq",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StepIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "missing or unknown identity"
+          },
+          "403": {
+            "description": "role not allowed to edit this draft"
+          },
+          "404": {
+            "description": "template not found in caller scope"
+          },
+          "409": {
+            "description": "template is not a draft"
+          },
+          "422": {
+            "description": "payload or template state failed validation"
+          }
+        },
+        "summary": "Insert a step at the given seq, shifting later steps",
+        "tags": [
+          "sop-templates"
+        ]
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Healthz Healthz Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Liveness probe",
+        "tags": [
+          "ops"
+        ]
+      }
+    }
+  }
+}

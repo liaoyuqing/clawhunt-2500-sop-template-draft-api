@@ -1,0 +1,11 @@
+﻿python=3.11.9
+fastapi=0.165.2
+sqlalchemy=2.1.10
+pydantic=2.14.4
+alembic=1.20.1
+psycopg=3.3.9
+redis=6.4.0
+pytest=8.4.2
+httpx=0.29.0
+platform=Windows 11
+database=sqlite in-memory for tests / PostgreSQL 16 for deployment

@@ -1,4 +1,4 @@
-﻿python=3.11.9
+python=3.11.9
 fastapi=0.165.2
 sqlalchemy=2.1.10
 pydantic=2.14.4
@@ -8,4 +8,11 @@ redis=6.4.0
 pytest=8.4.2
 httpx=0.29.0
 platform=Windows 11
-database=sqlite in-memory for tests / PostgreSQL 16 for deployment
+database=sqlite in-memory by default for the test suite; PostgreSQL 16 for deployment and for the PostgreSQL-only verification run (SOP_TEST_DATABASE_URL)
+
+# PostgreSQL 16 verification run (docs/evidence/pg16-pytest.log)
+postgresql.server=PostgreSQL 16.16 on x86_64-pc-linux-gnu
+postgresql.server_version_num=160016
+postgresql.schema_source=alembic upgrade head (migrations/versions/0001_sop_templates.py); never Base.metadata.create_all
+postgresql.test_isolation=TRUNCATE sop_step, sop_template, iam_user_stub, iam_role_dictionary RESTART IDENTITY CASCADE before each test, then seed_reference_data
+postgresql.partial_unique_index=CREATE UNIQUE INDEX uq_sop_step_template_seq_active ON public.sop_step USING btree (template_id, seq) WHERE (deleted_at IS NULL)

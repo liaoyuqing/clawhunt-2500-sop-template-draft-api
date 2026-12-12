@@ -14,7 +14,10 @@ if config.config_file_name is not None:
 
 database_url = os.environ.get("DATABASE_URL")
 if database_url:
-    config.set_main_option("sqlalchemy.url", database_url)
+    # configparser reads % as interpolation, so a URL with percent-escaped
+    # characters (for example %23 for '#' in a password) has to be escaped
+    # before it is handed to the ini layer.
+    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 
 target_metadata = Base.metadata
 

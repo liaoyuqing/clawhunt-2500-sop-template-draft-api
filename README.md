@@ -2,7 +2,7 @@
 
 面向会员空间平台的 SOP（标准作业程序）模板编辑后端：运营主管、知识管理员与模板负责岗位在线维护**草稿**，
 调整阶段步骤、依赖关系与到期规则；已发布版本只读，任何修改请求都以 `409` 拒绝；需要改版时基于已发布版本
-复制出新草稿再编辑。仓库内含可运行服务、请求/响应 schema、OpenAPI 文档、Alembic 迁移和 209 条 pytest 用例。
+复制出新草稿再编辑。仓库内含可运行服务、请求/响应 schema、OpenAPI 文档、Alembic 迁移和 213 条 pytest 用例（默认 SQLite 内存库：209 passed + 4 条 PostgreSQL 专有用例 skip；PostgreSQL 16 上 213 passed）。
 
 > 仓库内全部数据为虚构演示数据（org/site/岗位/账号均由 `app/seed.py` 生成），不包含任何真实客户信息。
 
@@ -15,7 +15,7 @@
 | Pydantic | 2.14.4 |
 | SQLAlchemy | 2.1.10 |
 | Alembic | 1.20.1 |
-| PostgreSQL | 16（部署；测试用 SQLite 内存库） |
+| PostgreSQL | 16（部署与验证；默认测试仍走 SQLite 内存库，PG16 全套见下文） |
 | Redis | 6.4.0 客户端（本工单只预留连接配置，未使用） |
 | pytest / httpx | 8.4.2 / 0.29.0 |
 
@@ -34,7 +34,7 @@ app/
 migrations/       Alembic 迁移（0001 建 4 表与索引）
 scripts/          export_openapi.py / render_matrix.py / print_demo_users.py
 docs/             openapi.json 与 evidence 证据文件
-tests/            10 个测试文件，209 条用例
+tests/            11 个测试文件，213 条用例（其中 4 条 PG 专有，SQLite 下 skip）
 ```
 
 ## 本地运行
@@ -63,6 +63,21 @@ uvicorn app.main:app --port 8000
 | `IAM_MODE` | `stub` | 身份来源；上线切换为真实 IAM |
 | `APP_ENV` | `local` | 运行环境标记 |
 | `AUTO_CREATE_SCHEMA` | `true` | 仅本地 SQLite 自动建表 |
+
+## 在 PostgreSQL 16 上运行
+
+测试默认在 SQLite 内存库上跑（`209 passed, 4 skipped`，4 条 PostgreSQL 专有用例按方言 skip）。要复核 PostgreSQL 16 语义时，指向一个空库，由测试自己跑迁移再跑全套：
+
+```bash
+export SOP_TEST_DATABASE_URL='postgresql+psycopg://<user>:<password>@<host>:5432/<database>'
+python -m alembic upgrade head    # 先用迁移建表，不要用 create_all 代替
+python -m pytest                  # 213 passed
+python scripts/pg16_evidence.py   # 一次产出迁移 + 全套 + 命名证据，写 docs/evidence/pg16-pytest.log
+```
+
+- **建表只走迁移**：`uq_sop_step_template_seq_active` 是部分唯一索引（`WHERE deleted_at IS NULL`）。`tests/conftest.py::run_migrations` 明确调用 `alembic upgrade head`，并且任何路径都不调用 `Base.metadata.create_all`——用 create_all 建表在 PG 上虽然也能建出索引，但那不是「迁移在 PostgreSQL 16 上跑通」的证据。
+- **每例隔离**：`TRUNCATE sop_step, sop_template, iam_user_stub, iam_role_dictionary RESTART IDENTITY CASCADE` 后再 `seed_reference_data`；SQLite 分支仍是 `drop_all + create_all`，两种方言行为一致但 PG 不动 schema。
+- **为什么必须用 PG 验**：SQLite 走的是 `sqlite_where` 那条路径，`postgresql_where` 与 PG 的部分唯一索引语义完全没被执行到。只有真 PG 会暴露两件事——(1) `_write_step_order` 的两段式重排（先停到 `TEMP_BASE+i`，再写回 `1..N`）在**非延迟**唯一索引下会不会中途撞键；(2) 软删步骤把同一 `seq` 让给新活跃步骤时，索引是否按 `deleted_at IS NULL` 放行。两条都由 `tests/test_pg16_partial_index.py` 锁定，实测日志见 `docs/evidence/pg16-pytest.log`。
 
 ## 身份桩与 S2-IAM 对接点
 
@@ -181,6 +196,8 @@ X-Stub-User: <iam_user_stub.id 的 UUID>
 先把参与重排的行停到 `TEMP_BASE + i` 的临时区（100001..），flush；再写回 `1..N`，flush。
 删除步骤时把被删行 `seq += 1000` 并置 `deleted_at`，让它退出部分唯一索引，然后对剩余行重排。
 
+在 PostgreSQL 16 上实测（`docs/evidence/pg16-pytest.log`）：`test_two_phase_reorder_swaps_sequences_on_the_live_index` 把 4 步逆序后重排，`uq_sop_step_template_seq_active` 全程生效，实跑通过；`test_soft_deleted_step_releases_its_seq_for_a_new_active_step` 证明软删行保留 `seq=2` 时新活跃步骤可复用 `seq=2`（PG 只对 `deleted_at IS NULL` 的行唯一）。
+
 ### 2) DFS 三色环检测并回取环上步骤
 
 `app/validation.py::find_cycle` 用白/灰/黑三色 DFS：遇到灰色节点说明回到当前递归栈上的节点，
@@ -213,8 +230,10 @@ X-Stub-User: <iam_user_stub.id 的 UUID>
 ## 测试
 
 ```bash
-python -m pytest                      # 209 passed
-python -m pytest --collect-only -q    # 逐文件用例数
+python -m pytest                      # SQLite：209 passed, 4 skipped（4 条 PG 专有用例）
+python -m pytest --collect-only -q    # 213 tests collected
+export SOP_TEST_DATABASE_URL=...      # PostgreSQL 16：alembic upgrade head + 213 passed
+python scripts/pg16_evidence.py
 ```
 
 | 测试文件 | 用例数 | 覆盖 |
@@ -229,16 +248,25 @@ python -m pytest --collect-only -q    # 逐文件用例数
 | test_draft_copy.py | 14 | 复制版本号、新 id、依赖与 due_rule 重映射、源不变 |
 | test_validation_rules.py | 23 | 空名、未知岗位、due_rule/condition 结构、深度、聚合报错 |
 | test_openapi_contract.py | 9 | path/operation/错误码/schema/判别联合/落盘文档一致 |
-| **合计** | **209** | |
+| test_pg16_partial_index.py | 4 | PostgreSQL 专有：迁移建出的部分唯一索引、软删让位、两段式重排；SQLite 下 skip |
+| **合计** | **213** | |
 
-真实输出（`docs/evidence/pytest.log`，2026-12-10 本机实测）：
+SQLite 分支的真实输出（`docs/evidence/pytest.log`）：4 条 PG 专有用例按方言 skip。
 
 ```
-209 passed in 4.56s
+209 passed, 4 skipped in 7.52s
+213 tests collected in 0.12s
 ```
 
-证据文件：`docs/evidence/pytest.log`、`docs/evidence/pytest-collect.log`、`docs/evidence/matrix.md`、
-`docs/evidence/environment.txt`、`docs/openapi.json`。
+PostgreSQL 16 分支的真实输出（`docs/evidence/pg16-pytest.log`，先 `alembic upgrade head` 再跑全套）：
+
+```
+Running upgrade  -> 0001_sop_templates, sop templates, steps, role dictionary and the IAM stub
+213 passed in 155.93s (0:02:35)
+```
+
+证据文件：`docs/evidence/pytest.log`、`docs/evidence/pytest-collect.log`、`docs/evidence/pg16-pytest.log`、
+`docs/evidence/matrix.md`、`docs/evidence/environment.txt`、`docs/openapi.json`。
 
 ## 已知边界与后续工单
 

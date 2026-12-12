@@ -1,4 +1,4 @@
-﻿tests/test_ac1_published_immutable.py::test_published_template_rejects_every_mutation_with_409[append_step]
+tests/test_ac1_published_immutable.py::test_published_template_rejects_every_mutation_with_409[append_step]
 tests/test_ac1_published_immutable.py::test_published_template_rejects_every_mutation_with_409[delete_step]
 tests/test_ac1_published_immutable.py::test_published_template_rejects_every_mutation_with_409[delete_template]
 tests/test_ac1_published_immutable.py::test_published_template_rejects_every_mutation_with_409[insert_step]
@@ -156,6 +156,10 @@ tests/test_permission_matrix.py::test_all_site_role_edits_a_draft_from_another_s
 tests/test_permission_matrix.py::test_cross_org_access_is_404_for_an_all_site_role
 tests/test_permission_matrix.py::test_inactive_role_loses_owner_edit_right
 tests/test_permission_matrix.py::test_unknown_role_cannot_create
+tests/test_pg16_partial_index.py::test_schema_is_created_by_alembic_at_head
+tests/test_pg16_partial_index.py::test_partial_unique_index_keeps_its_deleted_at_predicate
+tests/test_pg16_partial_index.py::test_soft_deleted_step_releases_its_seq_for_a_new_active_step
+tests/test_pg16_partial_index.py::test_two_phase_reorder_swaps_sequences_on_the_live_index
 tests/test_template_api.py::test_health_endpoint
 tests/test_template_api.py::test_create_returns_a_draft_with_audit_fields
 tests/test_template_api.py::test_create_persists_steps_in_payload_order
@@ -208,5 +212,5 @@ tests/test_validation_rules.py::test_multiple_domain_violations_are_reported_tog
 tests/test_validation_rules.py::test_condition_round_trip_preserves_nested_structure
 tests/test_validation_rules.py::test_due_rule_round_trip_preserves_relative_offset
 
-209 tests collected in 0.05s
-
+213 tests collected in 0.12s
+EXIT=0

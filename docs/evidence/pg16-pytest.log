@@ -1,0 +1,61 @@
+# PostgreSQL 16 evidence for the SOP template draft API
+# generated: 2026-12-12T18:55:12+08:00
+# python 3.11.16 | sqlalchemy 2.1.10 | alembic 1.20.1 | psycopg 3.3.9 | pytest 8.4.2 | fastapi 0.165.2
+# connection: postgresql+psycopg://<DATABASE_URL redacted> (read from the environment)
+
+## 1) alembic upgrade head
+$ python -m alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_sop_templates, sop templates, steps, role dictionary and the IAM stub
+exit code: 0
+
+## 2) schema read-back after the migration
+sql> SELECT version();
+     PostgreSQL 16.16 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 12.3.0 20230508 (Anolis OS 12.3.0-15), 64-bit
+sql> SELECT version_num FROM alembic_version;
+     0001_sop_templates
+sql> SELECT indexdef FROM pg_indexes WHERE indexname = 'uq_sop_step_template_seq_active';
+     CREATE UNIQUE INDEX uq_sop_step_template_seq_active ON public.sop_step USING btree (template_id, seq) WHERE (deleted_at IS NULL)
+
+## 3) full pytest suite on PostgreSQL 16
+$ python -m pytest --color=no --disable-warnings -rN
+........................................................................ [ 33%]
+........................................................................ [ 67%]
+.....................................................................    [100%]
+213 passed, 2 warnings in 155.93s (0:02:35)
+exit code: 0
+
+## 4) named evidence: seq resequencing and the partial unique index
+$ python -m pytest --color=no --disable-warnings --no-header -v -o addopts= tests/test_ac3_reorder_reseq.py tests/test_pg16_partial_index.py
+============================= test session starts =============================
+collecting ... collected 23 items
+
+tests/test_ac3_reorder_reseq.py::test_reorder_resequences_seq_from_1_contiguously PASSED [  4%]
+tests/test_ac3_reorder_reseq.py::test_reorder_arbitrary_permutation PASSED [  8%]
+tests/test_ac3_reorder_reseq.py::test_reorder_persists_contiguous_seq_in_storage PASSED [ 13%]
+tests/test_ac3_reorder_reseq.py::test_reorder_keeps_dependency_identity PASSED [ 17%]
+tests/test_ac3_reorder_reseq.py::test_reorder_with_missing_step_returns_422 PASSED [ 21%]
+tests/test_ac3_reorder_reseq.py::test_reorder_with_duplicate_step_returns_422 PASSED [ 26%]
+tests/test_ac3_reorder_reseq.py::test_reorder_with_unknown_step_returns_422 PASSED [ 30%]
+tests/test_ac3_reorder_reseq.py::test_failed_reorder_does_not_change_seq PASSED [ 34%]
+tests/test_ac3_reorder_reseq.py::test_insert_step_at_position_shifts_and_resequences PASSED [ 39%]
+tests/test_ac3_reorder_reseq.py::test_insert_step_at_first_position PASSED [ 43%]
+tests/test_ac3_reorder_reseq.py::test_insert_step_out_of_range_returns_422 PASSED [ 47%]
+tests/test_ac3_reorder_reseq.py::test_append_step_gets_next_seq PASSED   [ 52%]
+tests/test_ac3_reorder_reseq.py::test_delete_middle_step_leaves_seq_contiguous PASSED [ 56%]
+tests/test_ac3_reorder_reseq.py::test_delete_first_step_leaves_seq_contiguous PASSED [ 60%]
+tests/test_ac3_reorder_reseq.py::test_delete_step_removes_it_from_other_dependencies PASSED [ 65%]
+tests/test_ac3_reorder_reseq.py::test_sequence_stays_contiguous_after_mixed_operations PASSED [ 69%]
+tests/test_ac3_reorder_reseq.py::test_patch_step_addresses_the_new_seq_after_reorder PASSED [ 73%]
+tests/test_ac3_reorder_reseq.py::test_publish_rejects_a_seq_gap PASSED   [ 78%]
+tests/test_ac3_reorder_reseq.py::test_reorder_on_empty_template_returns_422 PASSED [ 82%]
+tests/test_pg16_partial_index.py::test_schema_is_created_by_alembic_at_head PASSED [ 86%]
+tests/test_pg16_partial_index.py::test_partial_unique_index_keeps_its_deleted_at_predicate PASSED [ 91%]
+tests/test_pg16_partial_index.py::test_soft_deleted_step_releases_its_seq_for_a_new_active_step PASSED [ 95%]
+tests/test_pg16_partial_index.py::test_two_phase_reorder_swaps_sequences_on_the_live_index PASSED [100%]
+
+======================= 23 passed, 2 warnings in 27.19s =======================
+exit code: 0
+
+# RESULT: alembic upgrade head OK, pytest exit 0, 0 failed
